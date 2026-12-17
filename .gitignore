@@ -1,0 +1,26 @@
+# build output
+out/
+
+# local test copy of the game and downloads: never part of the repository (game files (c) Atari / Ziggurat)
+testgame/
+downloads/
+
+# compiled test helpers
+tools/test/*.exe
+
+# Microsoft runtime: downloaded by build.ps1, not kept in the repository
+payload/vc_redist.x86.exe
+tools/test/*.bin
+
+# build tools fetched locally (compiler, Virtools SDK - not redistributed)
+Werkzeuge/
+
+# drafts for community posts (posted by hand, not part of the repository)
+docs/community/
+
+# forum icons and launcher design drafts: local only
+docs/forum/
+docs/mockups/
+
+# local working notes
+STAND.md
