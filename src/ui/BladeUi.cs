@@ -14,20 +14,28 @@ namespace BallanceHD
     /// <summary>A button hint in the footer: glyph(s), word, action on click.</summary>
     sealed class BladeHint
     {
-        public string[] Glyphs;
-        public string Text;
-        public Action Act;
+        public string[] Glyphs { get; set; }
+        public string Text { get; set; }
+        public Action Act { get; set; }
     }
 
     /// <summary>
-    /// Shared drawing for the "blades" look (launcher and setup): curved blade edges, silver strips with a tab,
+    /// Drawing for the setup and shared shape helpers: curved blade edges, silver strips with a tab,
     /// the coloured blade with soft rings, header with the game logo, footer with quote / hints / credits, glass
     /// rows with value pills and the big white button. All sizes are unscaled (100 %); callers draw into a
     /// 96-dpi surface and apply one ScaleTransform (see <see cref="BladeDpi"/>).
     /// </summary>
     sealed class BladeCanvas
     {
-        public int W, H, S, C, TB, TabTop, TabBot, HeadH, FootH;
+        public int W { get; set; }
+        public int H { get; set; }
+        public int S { get; set; }
+        public int C { get; set; }
+        public int TB { get; set; }
+        public int TabTop { get; set; }
+        public int TabBot { get; set; }
+        public int HeadH { get; set; }
+        public int FootH { get; set; }
         public int EdgePts = 145;
         public float TitleY = 18, Logo1Y = 12, Logo2Y = 44, LabelOffset = 80, LabelTop = 14;
         public float MottoFromBottom = 54, HintsFromBottom = 54, CreditsFromBottom = 25;

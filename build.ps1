@@ -160,7 +160,7 @@ $cscBase = @('/nologo', '/target:winexe', '/optimize+', '/warnaserror+', '/platf
 
 Write-Host '== BallanceHDLauncher.exe'
 $launcher = Join-Path $obj 'BallanceHDLauncher.exe'
-Invoke-Checked 'launcher' { & $csc @cscBase "/out:$launcher" @common (Get-ChildItem "$src\launcher\*.cs" | ForEach-Object { $_.FullName }) "/resource:$src\res\labs.png,labs.png" }
+Invoke-Checked 'launcher' { & $csc @cscBase "/out:$launcher" @common (Get-ChildItem "$src\launcher\*.cs" | ForEach-Object { $_.FullName }) "/resource:$src\res\labs.png,labs.png" "/resource:$root\docs\screens\level_legend.png,level.png" }
 
 # --- payload.zip: paths relative to the game folder; doc/... ends up in _HDPatch\doc ----------------
 Write-Host '== payload.zip'

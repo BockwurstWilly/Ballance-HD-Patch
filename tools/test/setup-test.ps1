@@ -75,7 +75,7 @@ try {
     $result.A = Compare-Original 'A) 2.2.0 nach Deinstallation'
 
     # B) new version: fresh install, settings written, uninstall
-    Log ('B) Installation 2.3.0, Exit ' + (Run-Setup $new $opts) + ', ' + (Ver))
+    Log ('B) Installation 2.4.0, Exit ' + (Run-Setup $new $opts) + ', ' + (Ver))
     $ini = Get-Content (Join-Path $copy '_HDPatch\BallanceHD.ini')
     Log ('   [Launcher]: ' + (($ini | Where-Object { $_ -match '^(Language|UpdateCheck|Sounds)=' }) -join ', '))
     $lp = Start-Process (Join-Path $copy 'BallanceHDLauncher.exe') -ArgumentList '/apply' -PassThru -Wait
@@ -88,9 +88,9 @@ try {
     $result.Bicon = (Test-Path $ico) -and ($reg.DisplayIcon -eq $ico)
     if (Test-Path $ico) { Copy-Item $ico (Join-Path $work 'ballance-hd.ico') }
     Uninstall-Copy 'B)'
-    $result.B = Compare-Original 'B) 2.3.0 nach Deinstallation'
+    $result.B = Compare-Original 'B) 2.4.0 nach Deinstallation'
 
-    # C) update 2.2.0 -> 2.3.0 keeps changed settings (also values written as "false")
+    # C) update 2.2.0 -> 2.4.0 keeps changed settings (also values written as "false")
     Log ('C) Installation 2.2.0, Exit ' + (Run-Setup $Old $opts))
     $iniPath = Join-Path $copy '_HDPatch\BallanceHD.ini'
     $t = [IO.File]::ReadAllText($iniPath)
@@ -100,7 +100,7 @@ try {
     $pt = [IO.File]::ReadAllText($pIni) -replace '(?m)^CameraSpeed=.*$', 'CameraSpeed=150'
     [IO.File]::WriteAllText($pIni, $pt)
     Log '   geaendert: DeadZone=45, Widescreen=false, Mode=window, CameraSpeed=150'
-    Log ('C) Update auf 2.3.0, Exit ' + (Run-Setup $new $opts) + ', ' + (Ver))
+    Log ('C) Update auf 2.4.0, Exit ' + (Run-Setup $new $opts) + ', ' + (Ver))
     $ini = Get-Content $iniPath; $pini = Get-Content $pIni
     $kept = ($ini -contains 'DeadZone=45') -and ($ini -contains 'Widescreen=0') -and ($ini -contains 'Mode=window') -and ($pini -contains 'CameraSpeed=150')
     Log ('   erhalten: ' + $kept + '; ' + (($ini | Where-Object { $_ -match '^(DeadZone|Widescreen|Mode)=' }) -join ', ') + ', ' + (($pini | Where-Object { $_ -match '^CameraSpeed=' }) -join ''))
@@ -109,7 +109,7 @@ try {
     $result.C = Compare-Original 'C) nach Update + Deinstallation'
 
     # D) update while the launcher of this folder runs -> refused, no ~RF leftovers; after closing it -> works
-    Log ('D) Installation 2.3.0, Exit ' + (Run-Setup $new $opts))
+    Log ('D) Installation 2.4.0, Exit ' + (Run-Setup $new $opts))
     $lp = Start-Process (Join-Path $copy 'BallanceHDLauncher.exe') -WindowStyle Minimized -PassThru
     Start-Sleep -Seconds 3
     $t0 = Get-Date
@@ -127,7 +127,7 @@ try {
     $result.D = Compare-Original 'D) nach Update-Sperre + Deinstallation'
 
     # E) update from the launcher (/restart): deleted shortcuts stay away, the launcher opens again
-    Log ('E) Installation 2.3.0 ohne Desktop-Verknuepfung, Exit ' + (Run-Setup $new $opts))
+    Log ('E) Installation 2.4.0 ohne Desktop-Verknuepfung, Exit ' + (Run-Setup $new $opts))
     $exe = Join-Path $copy 'BallanceHDLauncher.exe'
     # not Start-Process -Wait: that would also wait for the launcher the setup opens again
     $sp = Start-Process -FilePath $new -ArgumentList "/install /silent /restart /dir=`"$copy`"" -PassThru

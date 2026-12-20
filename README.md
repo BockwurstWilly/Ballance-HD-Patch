@@ -23,9 +23,9 @@ Inoffizieller HD-Patch mit Launcher für Ballance (GOG / Steam) – deutsche Kur
 | Bonus level | the official add-on level 13 "SuDu" (2004), downloaded during setup from the Internet Archive (optional, needs Internet). The plugin adds it to the game at run time – unlike the original add-on, no game files are replaced |
 | Icon | built at install time from your own game: the wooden ball and a cloud sky from its textures, with a drawn "Ballance" lettering and a small "HD" |
 | Fixes | no "install DirectPlay?" prompt (empty `dpnhpast.dll`); GOG's dgVoodoo 2.79, which draws menus and sky black with the new player, is disabled (backed up) |
-| Launcher | sliding "blade" pages in the colours of the game's dusk: Start with PLAY in front of the picture from your own game, graphics, controller, button layout, game, About; fully usable with a controller (drawn button glyphs, soft menu sounds), sharp at any display scaling; looks for updates at start (can be switched off); English or German (follows Windows) |
+| Launcher | Graphics, Controller, Layout, Game and Extras. Play from any tab. Click the Ballance logo or press Home for quick settings. German and English, mouse, keyboard and controller support. |
 
-![The HD launcher, Start page](docs/screens/launcher_start.png)
+![Ballance HD 2.4.0 graphics settings](docs/screens/launcher_graphics.png)
 
 ![Level start with the controls legend](docs/screens/level_legend.png)
 
@@ -34,9 +34,9 @@ Inoffizieller HD-Patch mit Launcher für Ballance (GOG / Steam) – deutsche Kur
 1. Download `BallanceHD_Patch_<version>.zip` from [Releases](../../releases), unzip it and run `BallanceHD_Setup.exe`. It finds the game (GOG / Steam registry, desktop shortcut) and checks the game files. No administrator rights, no extra runtimes.
 2. Play via **"Ballance - HD Launcher"** (recommended – graphics and language are set there). Started directly from GOG Galaxy the game still runs in HD with the controller, using the settings last saved in the launcher.
    **Bonus level 13 "SuDu"** (option in the setup, on by default): needs an Internet connection. The patch ships no game files, so the setup downloads the original add-on from the archived Ballance website (web.archive.org), checks it and installs the level. Without it, only the bonus is missing; running the setup again adds it later. In the game it appears on the level selection screen (the "BONUS" panel – X / Square or a mouse click).
-3. Uninstall via Windows "Apps & Features", the start menu or the launcher's About page – every original file comes back; save games and high scores (`Database.tdb`) are never touched.
+3. Uninstall via Windows "Apps & Features", the start menu or the launcher's Extras page – every original file comes back; save games and high scores (`Database.tdb`) are never touched.
 
-An update from 1.x keeps settings and button layout and removes the old BML+ mod loader. From 2.3.0 on, the launcher finds new releases itself (About → Updates; the download is checked by SHA-256); older versions are updated once by hand with the new setup.
+An update from 1.x keeps settings and button layout and removes the old BML+ mod loader. From 2.3.0 on, the launcher finds new releases itself (Extras → Updates in 2.4.0, About → Updates in 2.3.0; the download is checked by SHA-256); older versions are updated once by hand with the new setup.
 
 ## Controller layout (Xbox / PlayStation)
 
@@ -66,7 +66,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 
 Output: `out\BallanceHD_Setup.exe` (everything embedded) and `out\release\BallanceHD_Patch_<version>.zip`. The version lives in `src\common\Text.cs` (`Version.Text`), `src\plugin\win.c` and `src\plugin\BallanceHD.cpp`.
 
-Setup switches: `/install /silent /dir="<game folder>"` (`/nobonus` skips the bonus level, `/nodesktop`, `/nostartmenu`), `/uninstall /silent`; the launcher's update adds `/waitpid=<id> /restart`; `/snapshot=<folder> [/scale=2]` renders every state of the setup window as PNG. Launcher: `/dir=<game folder>`, `/snapshot=<folder> [/scale=2]`, `/sounds=<folder>` (menu sounds as WAV), `/bench=<file>` (time per frame while the pages slide, at 100 % and 200 %), `/play`, `/apply`, `/lang=en|de`. Plugin: `BallanceHD\Settings.ini` → `[Debug] Trace=1` logs frame times, ball position and game state to `BallanceHD\plugin.log`; `BALLANCEHD_FAKEPAD=<file>` replaces the controllers for tests (`tools\test\FakePad.cs`).
+Setup switches: `/install /silent /dir="<game folder>"` (`/nobonus` skips the bonus level, `/nodesktop`, `/nostartmenu`), `/uninstall /silent`; the launcher's update adds `/waitpid=<id> /restart`; `/snapshot=<folder> [/scale=2]` renders every state of the setup window as PNG. Launcher: `/dir=<game folder>`, `/snapshot=<folder> [/scale=2]`, `/sounds=<folder>` (menu sounds as WAV), `/bench=<file>` (time per frame when rendering the launcher, at 100 % and 200 %), `/play`, `/apply`, `/lang=en|de`. Plugin: `BallanceHD\Settings.ini` → `[Debug] Trace=1` logs frame times, ball position and game state to `BallanceHD\plugin.log`; `BALLANCEHD_FAKEPAD=<file>` replaces the controllers for tests (`tools\test\FakePad.cs`).
 
 ## Layout
 
@@ -75,7 +75,7 @@ src/plugin/     BallanceHD.dll – widescreen, frame rate, controller, rolling, 
                 win.c / win.h – Windows side in plain C (XInput, DualShock 4 / DualSense HID, keys, files)
                 Draw.cpp – 2D drawing on the Virtools render context
 src/common/     shared by launcher and setup: game detection, settings, texts (DE/EN)
-src/ui/         shared "blades" look: drawing, DPI, drawn button glyphs, synthesised menu sounds, controller input
+src/ui/         shared UI helpers: drawing, DPI, drawn button glyphs, synthesised menu sounds, controller input
 src/launcher/   BallanceHDLauncher.exe (pages, update check)
 src/setup/      BallanceHD_Setup.exe – install, update, uninstall; renders the in-game font from Segoe UI
 payload/        third-party archives (BallancePlayer, button glyphs) – checked by SHA256 at build time
@@ -109,6 +109,6 @@ Made by BockwurstWilly using generative AI · Licence: [PolyForm Noncommercial 1
 
 Inoffizieller HD-Patch mit Launcher für **Ballance** (GOG / Steam) unter Windows 10/11: randloses Vollbild in nativer Auflösung, echtes Breitbild ohne Ränder, gleichmäßige Bilder mit VSync und volle Unterstützung für Xbox- und PlayStation-Controller – Kugel stufenlos rollen, freie Kamera, Tastensymbole im Spiel und Controller-Einstellungen unter Optionen → Steuerung. Dazu auf Wunsch das offizielle Bonus-Level 13 „SuDu“ von 2004 in der Levelauswahl (das Setup lädt es von der archivierten Ballance-Webseite, dafür ist eine Internetverbindung nötig).
 
-**Installation:** `BallanceHD_Patch_<Version>.zip` unter [Releases](../../releases) laden, entpacken, `BallanceHD_Setup.exe` starten. Danach am besten über **„Ballance - HD Launcher“** spielen – ab 2.3.0 im neuen „Blade“-Look mit Startseite, Bild aus dem eigenen Spiel, HD-Icon und Update-Suche beim Start. Deinstallation über „Apps & Features“ – alle Originaldateien kommen zurück, Spielstände bleiben erhalten.
+**Installation:** `BallanceHD_Patch_<Version>.zip` unter [Releases](../../releases) laden, entpacken, `BallanceHD_Setup.exe` starten. Danach am besten über **„Ballance - HD Launcher“** spielen. In 2.4.0 öffnet ein Klick auf den Ballance-Schriftzug die Schnellübersicht. Die Update-Suche findest du unter **Extras**. Deinstallation über „Apps & Features“ – alle Originaldateien kommen zurück, Spielstände bleiben erhalten.
 
 Ausführliche Spieler-Anleitung (Deutsch und Englisch): [README.txt](README.txt) – liegt auch dem Download bei.

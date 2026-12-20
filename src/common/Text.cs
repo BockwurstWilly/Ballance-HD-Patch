@@ -1,15 +1,15 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Globalization;
 
 namespace BallanceHD
 {
     static class Version
     {
-        public const string Text = "2.3.0";
+        public const string Text = "2.4.0";
         public const string BallancePlayer = "0.3.9";
     }
 
-    /// <summary>UI texts, German or English: the Windows display language, or the choice under Info.</summary>
+    /// <summary>UI texts, German or English: the Windows display language, or the choice under Game.</summary>
     static class T
     {
         public static readonly bool WindowsGerman = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "de";
@@ -49,7 +49,11 @@ namespace BallanceHD
             { "nav_pad", new[] { "Controller", "Controller" } },
             { "nav_map", new[] { "Belegung", "Layout" } },
             { "nav_game", new[] { "Spiel", "Game" } },
-            { "nav_info", new[] { "Info", "About" } },
+            { "nav_info", new[] { "Extras", "Extras" } },
+            { "gfx_fps_limit", new[] { "Auto · {0} FPS", "Auto · {0} FPS" } },
+            { "defaults", new[] { "Standard", "Defaults" } },
+            { "reset_done", new[] { "Standard geladen", "Defaults loaded" } },
+            { "about", new[] { "Über den HD-Patch", "About the HD patch" } },
             { "motto", new[] { "„Balance ist alles.“", "\"Balance is everything.\"" } },
             { "btn_play", new[] { "SPIELEN", "PLAY" } },
             { "btn_close", new[] { "Schließen", "Close" } },
@@ -68,7 +72,7 @@ namespace BallanceHD
             { "gfx_display_item", new[] { "{0}:  {2} × {3}, {4} Hz{5}  ·  {1}", "{0}:  {2} × {3}, {4} Hz{5}  ·  {1}" } },
             { "gfx_primary", new[] { " (Haupt)", " (primary)" } },
             { "gfx_mode", new[] { "Anzeigemodus", "Display mode" } },
-            { "gfx_mode_bl", new[] { "Randloses Vollbild (empfohlen)", "Borderless fullscreen (recommended)" } },
+            { "gfx_mode_bl", new[] { "Randloses Vollbild", "Borderless fullscreen" } },
             { "gfx_mode_fs", new[] { "Exklusives Vollbild", "Exclusive fullscreen" } },
             { "gfx_mode_win", new[] { "Fenster", "Window" } },
             { "gfx_res", new[] { "Auflösung", "Resolution" } },
@@ -76,10 +80,10 @@ namespace BallanceHD
             { "gfx_aa", new[] { "Kantenglättung", "Anti-aliasing" } },
             { "gfx_off", new[] { "Aus", "Off" } },
             { "gfx_fps", new[] { "Bildrate", "Frame rate" } },
-            { "gfx_fps_auto", new[] { "Automatisch (VSync, {0} Hz)", "Automatic (VSync, {0} Hz)" } },
+            { "gfx_fps_auto", new[] { "VSync · {0} Hz", "VSync · {0} Hz" } },
             { "gfx_fps_n", new[] { "{0} FPS", "{0} FPS" } },
             { "gfx_fps_off", new[] { "Unbegrenzt", "Unlimited" } },
-            { "gfx_wide", new[] { "Breitbild ohne Ränder", "Widescreen without bars" } },
+            { "gfx_wide", new[] { "Breitbild", "Widescreen" } },
 
             // controller
             { "pad_use", new[] { "Controller-Support", "Controller support" } },
@@ -87,8 +91,8 @@ namespace BallanceHD
             { "pad_xbox", new[] { "Xbox-Controller verbunden.", "Xbox controller connected." } },
             { "pad_sony", new[] { "PlayStation-Controller verbunden.", "PlayStation controller connected." } },
             { "pad_prompts", new[] { "Tastensymbole im Spiel", "Button prompts in the game" } },
-            { "pad_analog", new[] { "Stufenlos rollen (linker Stick)", "Stepless rolling (left stick)" } },
-            { "pad_freecam", new[] { "Freie Kamera (rechter Stick)", "Free camera (right stick)" } },
+            { "pad_analog", new[] { "Stufenlos rollen", "Stepless rolling" } },
+            { "pad_freecam", new[] { "Freie Kamera", "Free camera" } },
             { "pad_invert", new[] { "Kamera-Neigung umkehren", "Invert camera tilt" } },
             { "pad_camspeed", new[] { "Kamera-Tempo", "Camera speed" } },
             { "act_freecam", new[] { "Kamera frei drehen und neigen", "Turn and tilt the camera" } },
@@ -118,7 +122,7 @@ namespace BallanceHD
 
             // game
             { "game_lang", new[] { "Spielsprache", "Game language" } },
-            { "game_skip", new[] { "Atari-/Logo-Intro überspringen", "Skip the Atari / logo intro" } },
+            { "game_skip", new[] { "Intro überspringen", "Skip intro" } },
             { "game_fps", new[] { "FPS-Anzeige", "FPS counter" } },
             { "game_ui_lang", new[] { "Sprache des Launchers", "Launcher language" } },
             { "lang_auto", new[] { "Automatisch (Windows)", "Automatic (Windows)" } },
@@ -126,7 +130,7 @@ namespace BallanceHD
             // info
             { "on", new[] { "An", "On" } },
             { "off", new[] { "Aus", "Off" } },
-            { "i_upd_auto", new[] { "Beim Start nach Updates suchen", "Check for updates at start" } },
+            { "i_upd_auto", new[] { "Updates beim Start", "Check for updates at start" } },
             { "i_upd_row", new[] { "Updates", "Updates" } },
             { "i_upd_idle", new[] { "Version " + Version.Text, "Version " + Version.Text } },
             { "i_upd_checking", new[] { "Suche …", "Checking …" } },

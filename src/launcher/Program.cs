@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.IO;
 using System.Windows.Forms;
@@ -77,7 +77,7 @@ namespace BallanceHD
                     form.SnapshotScale = Math.Max(0.5f, Math.Min(4f, sc));
                 if (a.StartsWith("/bench=", StringComparison.OrdinalIgnoreCase))
                 {
-                    // test switch: time per frame while the blades slide, written to the given file
+                    // test switch: time per frame when switching pages, written to the given file
                     var file = a.Substring(7).Trim('"');
                     form.Opacity = 0;
                     form.ShowInTaskbar = false;

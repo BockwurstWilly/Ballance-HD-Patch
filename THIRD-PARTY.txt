@@ -1,4 +1,4 @@
-Ballance HD Patch 2.3.0 - Drittanbieter-Komponenten / third-party components
+Ballance HD Patch 2.4.0 - Drittanbieter-Komponenten / third-party components
 =============================================================================
 
 BallancePlayer 0.3.9  (Bin\Player.exe)
@@ -28,8 +28,8 @@ Bonus level 13 "SuDu" (3D Entities\Level\Level_13.NMO) - not included
   archive SuDu__BallanceLv13.zip from the Internet Archive (web.archive.org), checks its SHA256
   A1E5C17BB478FB02A05DF4672CD6C7DA6AA1858AA6B433909ED6B34428F1903D and installs only the level file.
 
-Not included, used from the installed game: all game files, the splash picture on the launcher's
-Start page (Bin\splash.bmp) and, for the HD icon the setup builds at install time
+The launcher displays a cropped gameplay screenshot (docs/screens/level_legend.png).
+The setup generates the HD icon from the installed game at install time
 (_HDPatch\ballance-hd.ico), the ball texture and a sky (Textures\Ball_Wood.bmp, Textures\sky\Sky_L_Front.bmp).
 
 Ballance (c) 2004 Cyparade / Atari; published today by Ziggurat Interactive. This patch is an

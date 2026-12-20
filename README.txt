@@ -1,4 +1,4 @@
-Ballance - HD Patch 2.3.0
+Ballance - HD Patch 2.4.0
 =========================
 
 DEUTSCH
@@ -15,12 +15,12 @@ Installation
   offizielle Zusatzlevel von 2004 wird von der archivierten Ballance-Webseite (web.archive.org) geladen
   und geprüft, weil der Patch keine Spieldateien mitliefert. Ohne Haken oder ohne Internet fehlt nur
   dieser Bonus; ein erneutes Setup kann ihn nachholen.
-  Deinstallation: Startmenü "Ballance - HD-Patch entfernen", Launcher -> Info -> "HD-Patch
+  Deinstallation: Startmenü "Ballance - HD-Patch entfernen", Launcher -> Extras -> "HD-Patch
   entfernen", Windows "Apps & Features" oder das Setup erneut starten. Alle Originaldateien
   werden wiederhergestellt; Spielstände und Highscores (Database.tdb) bleiben unangetastet.
 
 Starten - empfohlen: über den HD Launcher
-  Am besten Ballance immer über "Ballance - HD Launcher" starten (A / Kreuz oder Start am
+  Am besten über "Ballance - HD Launcher" starten (Start am
   Controller startet das Spiel). Dort werden Auflösung, Bildschirm, Anzeigemodus,
   Kantenglättung, Bildrate und Spielsprache eingestellt.
   Startet man das Spiel direkt (GOG Galaxy "Spielen", GOG-Desktopverknüpfung, Bin\Player.exe),
@@ -69,16 +69,17 @@ Controller (Xbox, DualShock 4, DualSense - USB oder Bluetooth)
   am Levelanfang oben links eine Steuerungsübersicht - jeweils 10 Sekunden, dann blenden sie aus
   (in Menüs nach jedem Bestätigen/Zurück wieder). Xbox- oder PlayStation-Symbole je nach
   angeschlossenem Controller. Abschaltbar im Launcher.
-  Der Launcher selbst ist per Controller bedienbar (Tastenhinweise unten rechts, auch anklickbar):
+  Der Launcher selbst ist per Controller bedienbar.
   Steuerkreuz wählt, links/rechts ändert, A bestätigt, LB/RB wechselt die Seite, Y übernimmt,
   B schließt, Start spielt. Tastatur: Pfeile, Enter, Bild auf/ab bzw. Q/E, Esc.
 Launcher
-  Seiten wie Klingen, die zur Seite gleiten, in den Farben der Dämmerung im Spiel. Start: die
-  wichtigsten Schalter und SPIELEN, dahinter das Bild aus dem eigenen Spiel (Bin\splash.bmp). Grafik: Bildschirm (Mehrschirm/TV), Anzeigemodus,
+  Spielen von jedem Reiter aus mit Strg+Enter. Pos1 oder ein Klick auf den Ballance-Schriftzug
+  öffnet die Schnellübersicht. Standard setzt den aktuellen Reiter zurück. F5 übernimmt alle
+  Änderungen. Grafik: Bildschirm (Mehrschirm/TV), Anzeigemodus,
   Auflösung, Bildrate, Kantenglättung, Breitbild ohne Ränder. Controller: an/aus, Stick-Totzone,
   stufenlos rollen, freie Kamera, Neigung, Tempo, Tastensymbole. Belegung: alle Aktionen.
   Spiel: Sprache (DE, EN, ES, IT, FR), Intro überspringen, FPS-Anzeige, Sprache des Launchers.
-  Info: Update-Suche beim Start (abschaltbar; ein Update wird per SHA-256 geprüft und mit dem
+  Extras: Update-Suche beim Start (abschaltbar; ein Update wird per SHA-256 geprüft und mit dem
   Setup eingespielt, Einstellungen bleiben), Menütöne, Spielordner, HD-Patch entfernen.
   Hotkeys im Spiel (BallancePlayer): Alt+Enter Vollbild/Fenster, Alt+F4 beenden.
   Einstellungen des Plugins: BallanceHD\Settings.ini im Spielordner (Launcher und Spiel teilen
@@ -96,11 +97,11 @@ Installation
   Option "Add bonus level 13 SuDu" (on by default) needs an Internet connection: the official add-on
   level from 2004 is downloaded from the archived Ballance website (web.archive.org) and checked,
   because the patch ships no game files. Without it, only this bonus is missing.
-  Uninstall: start menu "Ballance - Remove HD Patch", launcher -> About, Apps & Features, or run
+  Uninstall: start menu "Ballance - Remove HD Patch", launcher -> Extras, Apps & Features, or run
   the setup again. All original files are restored; save games / high scores are never touched.
 
 Starting - recommended: through the HD Launcher
-  Best always start Ballance with "Ballance - HD Launcher" (A / Cross or Start on the controller
+  Best always start Ballance with "Ballance - HD Launcher" (Start on the controller
   starts the game); resolution, display, display mode, anti-aliasing, frame rate and game
   language are set there. Started directly (GOG Galaxy "Play", the GOG desktop shortcut,
   Bin\Player.exe) the game still runs fully in HD with the controller, using the settings last
@@ -132,8 +133,8 @@ Controller (Xbox, DualShock 4, DualSense - USB or Bluetooth)
   PlayStation glyphs) show for 10 seconds in menus, the pause menu and at level start, then fade.
   The launcher itself works with a controller: d-pad, A, LB / RB pages, Y apply, B close, Start play.
 Launcher
-  Pages slide in like blades, in the colours of the game's dusk. Start: the main switches and PLAY
-  in front of the picture from your own game (Bin\splash.bmp); then Graphics, Controller, Layout, Game and About. About: update check
+  Play from any tab with Ctrl+Enter. Press Home or click the Ballance logo for quick settings.
+  Defaults resets the current tab. F5 applies all changes. Extras includes the update check
   at start (can be switched off; an update is checked by SHA-256 and installed by the setup,
   settings are kept), menu sounds, game folder, remove the HD patch.
 Credits
